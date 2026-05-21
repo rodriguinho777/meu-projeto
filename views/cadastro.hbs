@@ -1,0 +1,119 @@
+<nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1 fw-bold">Cadastro de Produtos</span>
+        <a href="/dashboard" class="btn btn-light btn-sm">Voltar ao Menu Principal</a>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3 fw-bold text-secondary">
+                {{#if produtoEdicao}}Editando Produto #{{produtoEdicao.id}}{{else}}Novo Produto{{/if}}
+            </h5>
+            
+            <form action="{{#if produtoEdicao}}/produtos/editar/{{produtoEdicao.id}}{{else}}/produtos/novo{{/if}}" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Nome do Produto</label>
+                        <input type="text" name="nome" class="form-control" value="{{produtoEdicao.nome}}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Marca</label>
+                        <input type="text" name="marca" class="form-control" value="{{produtoEdicao.marca}}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Modelo</label>
+                        <input type="text" name="modelo" class="form-control" value="{{produtoEdicao.modelo}}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Material do Cabo</label>
+                        <input type="text" name="cabo" class="form-control" value="{{produtoEdicao.cabo}}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tamanho / Peso</label>
+                        <input type="text" name="tamanho" class="form-control" placeholder="Ex: 16 oz" value="{{produtoEdicao.tamanho}}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tensão Elétrica</label>
+                        <input type="text" name="tensao" class="form-control" placeholder="Ex: 220V" value="{{produtoEdicao.tensao}}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Estoque Mínimo</label>
+                        <input type="number" name="minimo" class="form-control" min="0" value="{{produtoEdicao.minimo}}" required>
+                    </div>
+                </div>
+                <div class="mt-3 text-end">
+                    {{#if produtoEdicao}}
+                        <a href="/produtos" class="btn btn-secondary me-2">Cancelar Edição</a>
+                    {{/if}}
+                    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            
+            <div class="row mb-4 align-items-center justify-content-between g-3">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-secondary mb-0">Produtos Cadastrados</h5>
+                </div>
+                <div class="col-md-6">
+                    <form action="/produtos" method="GET" class="d-flex gap-2">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-muted">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                </svg>
+                            </span>
+                            <input type="text" name="busca" class="form-control" placeholder="Buscar por nome, marca ou modelo..." value="{{termoBusca}}">
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+                        {{#if termoBusca}}
+                            <a href="/produtos" class="btn btn-outline-secondary">Limpar</a>
+                        {{/if}}
+                    </form>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Especificações</th>
+                            <th>Est. Mínimo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each listaProdutos}}
+                        <tr>
+                            <td><strong>#{{this.id}}</strong></td>
+                            <td>{{this.nome}}</td>
+                            <td>{{this.marca}}</td>
+                            <td>{{this.modelo}}</td>
+                            <td><small class="text-muted">Cabo: {{this.cabo}} | Tam: {{this.tamanho}} | Ten: {{this.tensao}}</small></td>
+                            <td><span class="badge bg-secondary">{{this.minimo}} un</span></td>
+                            <td>
+                                <a href="/produtos/editar/{{this.id}}" class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                                <a href="/produtos/excluir/{{this.id}}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Confirmar exclusão?')">Excluir</a>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                Nenhum produto encontrado para o termo buscado.
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

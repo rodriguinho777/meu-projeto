@@ -1,0 +1,81 @@
+<nav class="navbar navbar-dark bg-success mb-4">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1 fw-bold">Gestão de Estoque</span>
+        <a href="/dashboard" class="btn btn-light btn-sm">Voltar ao Menu Principal</a>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success mb-3">Registrar Movimentação</h5>
+                    <form action="/estoque/movimentar" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Selecionar Produto</label>
+                            <select name="produtoId" class="form-select" required>
+                                <option value="" disabled selected>Escolha um item...</option>
+                                {{#each listaProdutos}}
+                                    <option value="{{this.id}}">{{this.nome}} ({{this.marca}})</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Movimentação</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipo" id="ent" value="Entrada" checked>
+                                    <label class="form-check-label" for="ent">Entrada</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipo" id="sai" value="Saída">
+                                    <label class="form-check-label" for="sai">Saída</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantidade</label>
+                            <input type="number" name="quantidade" class="form-control" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Confirmar Lançamento</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-secondary mb-3">Saldos Atuais (Ordenados por Nome)</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Produto</th><th>Marca</th><th>Qtd Atual</th><th>Mínimo</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each listaProdutos}}
+                                <tr class="{{#if this.critico}}table-danger{{/if}}">
+                                    <td><strong>{{this.nome}}</strong></td>
+                                    <td>{{this.marca}}</td>
+                                    <td class="fw-bold">{{this.qtd}} un</td>
+                                    <td>{{this.minimo}} un</td>
+                                    <td>
+                                        {{#if this.critico}}
+                                            <span class="badge bg-danger">Estoque Crítico</span>
+                                        {{else}}
+                                            <span class="badge bg-success">Normal</span>
+                                        {{/if}}
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
